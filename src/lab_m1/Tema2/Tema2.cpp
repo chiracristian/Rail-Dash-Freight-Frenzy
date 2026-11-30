@@ -4,6 +4,7 @@
 #include <string>
 #include <iostream>
 #include <numbers>
+#include <ctime>
 
 #include "shapes/BasicShape.h"
 #include "shapes/TrainPart.h"

@@ -11,12 +11,7 @@ std::vector<Texture2D*> TextureManager::vTextures;
 
 void TextureManager::Init(const std::string &selfDir)
 {
-    LoadTexture(PATH_JOIN(selfDir, RESOURCE_PATH::TEXTURES), "default.png");
-    LoadTexture(PATH_JOIN(selfDir, RESOURCE_PATH::TEXTURES), "white.png");
-    LoadTexture(PATH_JOIN(selfDir, RESOURCE_PATH::TEXTURES), "black.jpg");
-    LoadTexture(PATH_JOIN(selfDir, RESOURCE_PATH::TEXTURES), "noise.png");
-    LoadTexture(PATH_JOIN(selfDir, RESOURCE_PATH::TEXTURES), "random.jpg");
-    LoadTexture(PATH_JOIN(selfDir, RESOURCE_PATH::TEXTURES), "particle.png");
+    
 }
 
 
@@ -49,7 +44,7 @@ Texture2D *TextureManager::LoadTexture(const std::string &path, const char *file
         if (status == false)
         {
             delete texture;
-            return vTextures[0];
+            return vTextures.empty() ? nullptr : vTextures[0];
         }
 
         vTextures.push_back(texture);

@@ -13,6 +13,7 @@ class Entity
 {
 public:
 	Entity(Mesh* mesh);
+	virtual ~Entity() = default;
 
 	const Mesh* getMesh() const;
 
@@ -21,7 +22,7 @@ public:
 	void move(const glm::vec3& movementAmount);
 
 	Rotation getRotation() const;
-	void setRotation(const Rotation& rotation);
+	virtual void setRotation(const Rotation& rotation);
 	void rotate(const Rotation& rotationAmount);
 	void setRotationMatrix(const glm::mat4& rotationMatrix);
 

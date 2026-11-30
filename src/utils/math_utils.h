@@ -4,10 +4,12 @@
 #include <math.h>
 
 
+#if __cplusplus < 202002L
 inline float lerp(float v0, float v1, float t)
 {
     return v0 + (v1 - v0) * t;
 }
+#endif
 
 #ifndef MAX
 #   define MAX(a, b)        (((a) > (b)) ? (a) : (b))

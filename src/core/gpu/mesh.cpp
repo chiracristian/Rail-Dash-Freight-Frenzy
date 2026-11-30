@@ -464,8 +464,8 @@ void Mesh::Render() const
             if (materialIndex != INVALID_MATERIAL && materials[materialIndex]->texture)
             {
                 (materials[materialIndex]->texture)->BindToTextureUnit(GL_TEXTURE0);
-            } else {
-                TextureManager::GetTexture(static_cast<unsigned int>(0))->BindToTextureUnit(GL_TEXTURE0);
+            } else if (auto* defaultTex = TextureManager::GetTexture(static_cast<unsigned int>(0))) {
+                defaultTex->BindToTextureUnit(GL_TEXTURE0);
             }
         }
 

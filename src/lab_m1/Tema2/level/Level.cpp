@@ -9,6 +9,9 @@ static bool getNextLine(std::ifstream& fin, std::string& line)
 {
 	// Stop at the first non-empty or non-comment line
 	while (std::getline(fin, line)) {
+		if (!line.empty() && line.back() == '\r') {
+			line.pop_back();
+		}
 		if (!line.empty() && line[0] != '#') {
 			return true;
 		}
