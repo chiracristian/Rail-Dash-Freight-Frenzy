@@ -44,7 +44,7 @@ Instead of importing external 3D model files, Rail Dash: Freight Frenzy synthesi
 
 ### Custom Shader & Lighting Pipeline
 
-World entities (except `grass`, which uses `VertexColor`) are rendered with `WorldShader` (`VertexShader.glsl` and `FragmentShader.glsl`):
+World entities (except `grass`, which uses `VertexColor`) are rendered with `WorldShader` (`RailDashScene.VS.glsl` and `RailDashScene.FS.glsl`):
 
 * **Surface Shading**: Combines ambient illumination (`0.55f`), directional diffuse lighting, and specular highlights (`reflect(-L, N)`) parameterized by per-entity `LightingData` (`kd`, `ks`, `shininess`) presets for grass, rock, aluminium, and water.
 * **Dynamic Timer Feedback**: Uniforms `change_color_over_time` and `change_color_progress` tint the Main Station toward red as the round countdown expires.
@@ -93,7 +93,10 @@ cmake --build .
 
 ```text
 RailDash/
-├── assets/                     # Framework shaders and Hack-Bold UI font
+├── assets/                     # Shaders, levels, and Hack-Bold UI font
+│   ├── fonts/                  # Hack-Bold UI font
+│   ├── levels/                 # Level definitions (level.txt, small_level_example.txt)
+│   └── shaders/                # Framework shaders and custom RailDashScene shaders
 ├── docs/                       # Framework user and developer documentation
 ├── images/                     # Screenshots and visual media
 ├── infra/                      # CMake build utilities
@@ -101,7 +104,6 @@ RailDash/
 │   ├── lab_m1/                 # Custom game implementation
 │   │   └── RailDashScene/
 │   │       ├── level/          # Level parser, terrain heightmap, and track routing
-│   │       ├── shaders/        # Custom GLSL vertex and fragment shaders
 │   │       ├── shapes/         # Procedural Shape3D, BasicShape, Rails, and TrainPart
 │   │       ├── train/          # TrainUnit, Locomotive, Wagon, and Wheel entities
 │   │       ├── Camera.*        # Third-person orbital camera

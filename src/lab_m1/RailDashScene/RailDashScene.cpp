@@ -101,23 +101,11 @@ void RailDashScene::Init()
     {
         Shader* shader = new Shader("WorldShader");
         shader->AddShader(
-            PATH_JOIN(
-                window->props.selfDir, 
-                SOURCE_PATH::M1, 
-                "RailDashScene", 
-                "shaders",
-                "VertexShader.glsl"
-            ),
+            PATH_JOIN(window->props.selfDir, RESOURCE_PATH::SHADERS, "RailDashScene.VS.glsl"),
             GL_VERTEX_SHADER
         );
         shader->AddShader(
-            PATH_JOIN(
-                window->props.selfDir,
-                SOURCE_PATH::M1,
-                "RailDashScene",
-                "shaders",
-                "FragmentShader.glsl"
-            ),
+            PATH_JOIN(window->props.selfDir, RESOURCE_PATH::SHADERS, "RailDashScene.FS.glsl"),
             GL_FRAGMENT_SHADER
         );
         shader->CreateAndLink();
@@ -215,9 +203,7 @@ void RailDashScene::prepareMeshesAndLevel()
     // Load the level and make a mesh out of it
     bool levelLoaded = level.load(PATH_JOIN(
         window->props.selfDir,
-        SOURCE_PATH::M1,
-        "RailDashScene",
-        "level",
+        RESOURCE_PATH::LEVELS,
         "level.txt"
     ));
 

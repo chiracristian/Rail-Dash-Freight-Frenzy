@@ -93,6 +93,7 @@ file(GLOB_RECURSE GFXF_HEADERS_PRIVATE
     ${CMAKE_CURRENT_LIST_DIR}/src/utils/*.h*
     #
     ${CMAKE_CURRENT_LIST_DIR}/res/*.glsl
+    ${CMAKE_CURRENT_LIST_DIR}/assets/shaders/*.glsl
     #
     ${CMAKE_CURRENT_LIST_DIR}/src/lab_${SUFFIX_LAB_M1}/*.h*
     ${CMAKE_CURRENT_LIST_DIR}/src/lab_${SUFFIX_LAB_M2}/*.h*
@@ -243,7 +244,7 @@ target_compile_definitions(${target_name} PRIVATE ${GFXF_CXX_DEFS})
 # Add compile options (specific to this project)
 # Recommended reading: so@a/23995391/5922876
 if (MSVC)
-    set(GFXF_CXX_FLAGS  /W4 /WX-)
+    set(GFXF_CXX_FLAGS  /W4 /WX- /Zc:__cplusplus)
     # TODO(developer): Maybe address these warnings, see discussion below.
     set(GFXF_CXX_FLAGS  ${GFXF_CXX_FLAGS} /wd4100 /wd4458 /wd4189)
 else()
@@ -299,12 +300,12 @@ endif()
 # an administrator of the device, as it uses `mklink /D` under the hood.
 foreach (dir IN ITEMS "src" "assets")
     if (CMAKE_HOST_SYSTEM_NAME STREQUAL "Windows")
-        string(REPLACE "/" "\\" __target_dir "${__target_dir}")
-        string(REPLACE "/" "\\" GFXF_ROOT_DIR "${GFXF_ROOT_DIR}")
+        string(REPLACE "/" "\\" __win_target_dir "${__target_dir}")
+        string(REPLACE "/" "\\" __win_root_dir "${GFXF_ROOT_DIR}")
 
         add_custom_command(TARGET ${target_name} POST_BUILD
-            COMMAND rmdir /S /Q "${__target_dir}\\${dir}" ${__error_sink}
-            COMMAND mklink /J "${__target_dir}\\${dir}" "${GFXF_ROOT_DIR}\\${dir}" ${__error_sink}
+            COMMAND ${CMAKE_COMMAND} -E rm -rf "${__target_dir}/${dir}"
+            COMMAND mklink /J "${__win_target_dir}\\${dir}" "${__win_root_dir}\\${dir}" ${__error_sink}
         )
     else()
         add_custom_command(TARGET ${target_name} POST_BUILD
