@@ -59,7 +59,7 @@ bool Level::load(const std::string& filename)
 	std::string line;
 
 	// Check header
-	if (!getNextLine(fin, line) || line != "TEMA2_TRAIN_GEEKS_LEVEL") {
+	if (!getNextLine(fin, line) || line != "RAIL_DASH_FREIGHT_FRENZY_LEVEL") {
 		return false;
 	}
 

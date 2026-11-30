@@ -10,11 +10,11 @@
 
 namespace m1
 {
-    class Tema2 : public gfxc::SimpleScene
+    class RailDashScene : public gfxc::SimpleScene
     {
      public:
-        Tema2();
-        ~Tema2();
+        RailDashScene();
+        ~RailDashScene();
 
         void Init() override;
 		

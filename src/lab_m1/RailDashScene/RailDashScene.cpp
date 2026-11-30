@@ -1,4 +1,4 @@
-#include "Tema2.h"
+#include "RailDashScene.h"
 
 #include <vector>
 #include <string>
@@ -34,7 +34,7 @@ constexpr float TIME_PER_ROUND = 60.f;
 constexpr size_t RESOURCES_PER_ROUND = 5;
 constexpr float RESOURCES_COOLDOWN = 5.f;
 
-Tema2::Tema2()
+RailDashScene::RailDashScene()
 {
     camera = nullptr;
 
@@ -66,7 +66,7 @@ Tema2::Tema2()
     rubyCooldown = 0.f;
 }
 
-Tema2::~Tema2()
+RailDashScene::~RailDashScene()
 {
     delete camera;
 
@@ -86,7 +86,7 @@ Tema2::~Tema2()
     delete HUDRenderer;
 }
 
-void Tema2::Init()
+void RailDashScene::Init()
 {
     // Disable the built-in camera input
     GetCameraInput()->SetActive(false);
@@ -104,7 +104,7 @@ void Tema2::Init()
             PATH_JOIN(
                 window->props.selfDir, 
                 SOURCE_PATH::M1, 
-                "Tema2", 
+                "RailDashScene", 
                 "shaders",
                 "VertexShader.glsl"
             ),
@@ -114,7 +114,7 @@ void Tema2::Init()
             PATH_JOIN(
                 window->props.selfDir,
                 SOURCE_PATH::M1,
-                "Tema2",
+                "RailDashScene",
                 "shaders",
                 "FragmentShader.glsl"
             ),
@@ -144,7 +144,7 @@ void Tema2::Init()
 }
 
 
-void Tema2::prepareMeshesAndLevel()
+void RailDashScene::prepareMeshesAndLevel()
 {
     // Build train meshes
     {
@@ -216,7 +216,7 @@ void Tema2::prepareMeshesAndLevel()
     bool levelLoaded = level.load(PATH_JOIN(
         window->props.selfDir,
         SOURCE_PATH::M1,
-        "Tema2",
+        "RailDashScene",
         "level",
         "level.txt"
     ));
@@ -250,7 +250,7 @@ void Tema2::prepareMeshesAndLevel()
     }
 }
 
-void m1::Tema2::prepareEntities()
+void m1::RailDashScene::prepareEntities()
 {
 	// Prepare the train entities
     locomotive = new Locomotive(meshes["locomotive"], meshes["wheel"]);
@@ -312,7 +312,7 @@ void m1::Tema2::prepareEntities()
     rubyStation->lightingData = ALUMINIUM_LIGHTING;
 }
 
-void Tema2::FrameStart()
+void RailDashScene::FrameStart()
 {
     // Clear the color buffer and depth buffer
     glClearColor(BACKGROUND_COLOR.r, BACKGROUND_COLOR.g, BACKGROUND_COLOR.b, 1);
@@ -329,7 +329,7 @@ void Tema2::FrameStart()
 }
 
 
-void Tema2::Update(float deltaTimeSeconds)
+void RailDashScene::Update(float deltaTimeSeconds)
 {
     if (gameStarted && !gameOver) {
         updateTrain(deltaTimeSeconds);
@@ -352,12 +352,12 @@ void Tema2::Update(float deltaTimeSeconds)
 }
 
 
-void Tema2::FrameEnd()
+void RailDashScene::FrameEnd()
 {
     
 }
 
-void m1::Tema2::updateTrain(float deltaTimeSeconds)
+void m1::RailDashScene::updateTrain(float deltaTimeSeconds)
 {
     float trainSpeed = 4.f * TILE_LENGTH; // units per second
     level.update(deltaTimeSeconds, trainSpeed);
@@ -423,7 +423,7 @@ void m1::Tema2::updateTrain(float deltaTimeSeconds)
     }
 }
 
-void Tema2::RenderEntity(const Entity* entity)
+void RailDashScene::RenderEntity(const Entity* entity)
 {
     Shader* shader;
     
@@ -504,14 +504,14 @@ void Tema2::RenderEntity(const Entity* entity)
     entity->getMesh()->Render();
 }
 
-void m1::Tema2::renderLevel()
+void m1::RailDashScene::renderLevel()
 {
     RenderEntity(grass);
     RenderEntity(water);
 	RenderEntity(mountain);
 }
 
-void m1::Tema2::renderTrain()
+void m1::RailDashScene::renderTrain()
 {
     RenderEntity(wagon->getMainPart());
     for (Entity* wheel : wagon->getWheels()) {
@@ -524,7 +524,7 @@ void m1::Tema2::renderTrain()
     }
 }
 
-std::string Tema2::getStringOfResource(Resource res) {
+std::string RailDashScene::getStringOfResource(Resource res) {
     switch (res) {
         case Resource::WOOD:
             return "Wood";
@@ -537,7 +537,7 @@ std::string Tema2::getStringOfResource(Resource res) {
     }
 }
 
-const glm::vec3& Tema2::getColorOfResource(Resource res)
+const glm::vec3& RailDashScene::getColorOfResource(Resource res)
 {
     switch (res) {
     case Resource::WOOD:
@@ -551,7 +551,7 @@ const glm::vec3& Tema2::getColorOfResource(Resource res)
     }
 }
 
-void Tema2::renderHUD()
+void RailDashScene::renderHUD()
 {
     // Before the game is started (or when paused)
     if (!gameStarted) {
@@ -626,7 +626,7 @@ void Tema2::renderHUD()
     }
 }
 
-void Tema2::renderStations()
+void RailDashScene::renderStations()
 {
     mainStation->changeColorProgress = 1.f - timeLeft / TIME_PER_ROUND;
     RenderEntity(mainStation);
@@ -644,7 +644,7 @@ void Tema2::renderStations()
     }
 }
 
-void Tema2::render()
+void RailDashScene::render()
 {
     renderLevel();
     RenderEntity(rails);
@@ -656,7 +656,7 @@ void Tema2::render()
     renderHUD();
 }
 
-void Tema2::OnInputUpdate(float deltaTime, int mods)
+void RailDashScene::OnInputUpdate(float deltaTime, int mods)
 {
     float rotationSpeed = 2.f;
     float rotatedAngle = rotationSpeed * deltaTime;
@@ -675,13 +675,13 @@ void Tema2::OnInputUpdate(float deltaTime, int mods)
 }
 
 
-void Tema2::OnKeyPress(int key, int mods)
+void RailDashScene::OnKeyPress(int key, int mods)
 {
     
 }
 
 
-void Tema2::OnKeyRelease(int key, int mods)
+void RailDashScene::OnKeyRelease(int key, int mods)
 {
     // Add key release event
     if (key == GLFW_KEY_SPACE) {
@@ -693,7 +693,7 @@ void Tema2::OnKeyRelease(int key, int mods)
 }
 
 
-void Tema2::OnMouseMove(int mouseX, int mouseY, int deltaX, int deltaY)
+void RailDashScene::OnMouseMove(int mouseX, int mouseY, int deltaX, int deltaY)
 {
     // TODO later: make the camera movable with the mouse
 
@@ -709,23 +709,23 @@ void Tema2::OnMouseMove(int mouseX, int mouseY, int deltaX, int deltaY)
 }
 
 
-void Tema2::OnMouseBtnPress(int mouseX, int mouseY, int button, int mods)
+void RailDashScene::OnMouseBtnPress(int mouseX, int mouseY, int button, int mods)
 {
     // Add mouse button press event
 }
 
 
-void Tema2::OnMouseBtnRelease(int mouseX, int mouseY, int button, int mods)
+void RailDashScene::OnMouseBtnRelease(int mouseX, int mouseY, int button, int mods)
 {
     // Add mouse button release event
 }
 
 
-void Tema2::OnMouseScroll(int mouseX, int mouseY, int offsetX, int offsetY)
+void RailDashScene::OnMouseScroll(int mouseX, int mouseY, int offsetX, int offsetY)
 {
 }
 
 
-void Tema2::OnWindowResize(int width, int height)
+void RailDashScene::OnWindowResize(int width, int height)
 {
 }

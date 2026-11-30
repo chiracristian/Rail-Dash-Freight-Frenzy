@@ -8,7 +8,7 @@ endif()
 
 
 # Set the name of the project
-set(target_name Tema2)
+set(target_name RailDash)
 project(${target_name} C CXX)
 
 

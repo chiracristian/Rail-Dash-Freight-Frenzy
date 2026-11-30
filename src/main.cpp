@@ -39,13 +39,13 @@ int main(int argc, char **argv)
     wp.resolution = glm::ivec2(1280, 720);
     wp.vSync = true;
     wp.selfDir = GetParentDir(std::string(argv[0]));
-    wp.name = "Tema 2 EGC - Cargo delivery";
+    wp.name = "Rail Dash: Freight Frenzy";
 
     // Init the Engine and create a new window with the defined properties
     (void)Engine::Init(wp);
 
     // Create a new 3D world and start running it
-    World *world = new m1::Tema2();
+    World *world = new m1::RailDashScene();
 
     world->Init();
     world->Run();
